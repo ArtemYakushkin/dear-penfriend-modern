@@ -16,8 +16,12 @@ const List = styled.div`
 	}
 `;
 
+const EMPTY_REPLIES = [];
+
 const CommentReplyList = ({ commentId }) => {
-	const { replies, loading, subscribeToReplies } = useRepliesStore();
+	const replies = useRepliesStore((s) => s.repliesByCommentId[commentId] ?? EMPTY_REPLIES);
+	const loading = useRepliesStore((s) => s.loadingByCommentId[commentId] ?? true);
+	const subscribeToReplies = useRepliesStore((s) => s.subscribeToReplies);
 
 	useEffect(() => {
 		const unsub = subscribeToReplies(commentId);
@@ -25,6 +29,14 @@ const CommentReplyList = ({ commentId }) => {
 	}, [commentId, subscribeToReplies]);
 
 	if (loading) return <Loader />;
+	// const { replies, loading, subscribeToReplies } = useRepliesStore();
+
+	// useEffect(() => {
+	// 	const unsub = subscribeToReplies(commentId);
+	// 	return () => unsub();
+	// }, [commentId, subscribeToReplies]);
+
+	// if (loading) return <Loader />;
 
 	if (!replies.length) {
 		return <InfoBoard message={'No replies yet'} />;
