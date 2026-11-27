@@ -50,7 +50,7 @@
 
 import { collection, doc, getDoc, onSnapshot, orderBy, query, where } from 'firebase/firestore';
 import { create } from 'zustand';
-import { db } from '../service/firebase';
+import { db } from '../firebase';
 
 export const useRepliesStore = create((set) => ({
 	repliesByCommentId: {},
